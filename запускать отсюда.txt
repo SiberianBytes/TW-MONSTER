@@ -1,0 +1,21 @@
+i8080 Studio — запуск из этой папки
+====================================
+
+Ассемблер:
+  python assembler.py i8080_instruction_test.asm -o out.bin
+
+Дизассемблер:
+  python disassembler.py out.bin --origin 3E8h
+
+GUI (ассемблер + дизассемблер + симулятор):
+  python run_gui.py
+
+Тесты:
+  python run_all_tests.py
+
+Документация:
+  README.md
+  docs\ASSEMBLER.md      — инструкция по ассемблеру
+  docs\DISASSEMBLER.md   — инструкция по дизассемблеру
+  docs\SIMULATOR.md      — инструкция по симулятору
+  docs\TUTORIAL.md       — учебник по программированию i8080

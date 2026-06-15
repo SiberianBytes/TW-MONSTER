@@ -1,0 +1,85 @@
+Руководство по установке и запуску i8080 Studio
+==============================================
+
+1. Требования
+-------------
+- Python 3.7 или новее
+- tkinter (для GUI; обычно входит в стандартную установку Python)
+
+Проверка:
+```
+python --version
+python -c "import tkinter; print('tkinter OK')"
+```
+
+2. Запуск без установки
+-----------------------
+Откройте командную строку в каталоге проекта:
+
+```
+cd c:\Users\dskvortsov\Documents\proj\TestWind=MONSTER=
+```
+
+### Ассемблер
+```
+python assembler.py "i8080_instruction_test.asm" -o output.bin
+python assembler.py program.asm -o program.bin -v
+```
+
+### Дизассемблер
+```
+python disassembler.py output.bin --origin 3E8h
+python disassembler.py output.bin --origin 0x100 -O listing.txt
+```
+
+### GUI (ассемблер + дизассемблер + симулятор)
+```
+python run_gui.py
+```
+
+### Тесты
+```
+python run_all_tests.py
+python verify_test.py
+```
+
+3. Установка как пакета (опционально)
+-------------------------------------
+```
+pip install -e .
+python assembler.py program.asm -o program.bin
+```
+
+4. Документация
+---------------
+README.md              — обзор проекта
+docs/ASSEMBLER.md      — руководство по ассемблеру
+docs/DISASSEMBLER.md   — руководство по дизассемблеру
+docs/SIMULATOR.md      — руководство по симулятору и GUI
+docs/TUTORIAL.md       — учебник по программированию i8080
+
+5. Устранение неполадок
+-----------------------
+
+5.1. ModuleNotFoundError
+- Запускайте команды из корня проекта (где лежит assembler.py).
+
+5.2. GUI не запускается (tkinter)
+- Windows: переустановите Python с галочкой «tcl/tk».
+- Linux: sudo apt install python3-tk
+
+5.3. Ошибки ассемблирования
+- SUB с константой → используйте SUI
+- Проверьте hex-литералы: 0FFFFh (с ведущим нулём)
+- Подробный лог: флаг -v
+
+5.4. Неверные адреса в дизассемблере
+- Укажите --origin, совпадающий с .ORG в исходнике
+
+6. Типичный рабочий цикл
+------------------------
+1. Написать program.asm
+2. python assembler.py program.asm -o program.bin
+3. python run_gui.py → Загрузить в симулятор
+4. Отладка по шагам в симуляторе
+5. python disassembler.py program.bin --origin 100h  (проверка)

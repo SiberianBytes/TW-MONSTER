@@ -1,0 +1,2 @@
+[console_scripts]
+i8080asm = i8080_assembler.assembler:main

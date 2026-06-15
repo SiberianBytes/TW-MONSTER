@@ -1,0 +1,367 @@
+DEBUG: Loading opcodes...
+DEBUG: IN opcodes: [Opcode(mnemonic='IN', opcode=219, size=2, cycles=(10, 10), operands=[('d8', 1)], flags='')]
+DEBUG: OUT opcodes: [Opcode(mnemonic='OUT', opcode=211, size=2, cycles=(10, 10), operands=[('d8', 1)], flags='')]
+DEBUG: All opcode keys: ['IN', 'OUT', 'MOV', 'MVI', 'LXI', 'LDA', 'LDAX', 'STA', 'STAX', 'LHLD', 'SHLD', 'XCHG', 'XTHL', 'SPHL', 'PCHL', 'PUSH', 'POP', 'ADD', 'ADC', 'SUB', 'SBB', 'ANA', 'XRA', 'ORA', 'CMP', 'ADI', 'ACI', 'SUI', 'SBI', 'ANI', 'XRI', 'ORI', 'CPI', 'DAD', 'INX', 'DCX', 'INR', 'DCR', 'RLC', 'RRC', 'RAL', 'RAR', 'NOP', 'HLT', 'DI', 'EI', 'CMA', 'STC', 'CMC', 'DAA', 'JMP', 'JC', 'JNC', 'JZ', 'JNZ', 'JM', 'JP', 'JPE', 'JPO', 'CALL', 'CC', 'CNC', 'CZ', 'CNZ', 'CM', 'CP', 'CPE', 'CPO', 'RET', 'RC', 'RNC', 'RZ', 'RNZ', 'RM', 'RP', 'RPE', 'RPO', 'RST', 'RIM', 'SIM']
+Defined macro 'PUSH_ALL' with 0 parameters
+Macro body: ['    PUSH B\n', '    PUSH D\n', '    PUSH H\n', '    PUSH PSW\n']
+Defined macro 'POP_ALL' with 0 parameters
+Macro body: ['    POP PSW\n', '    POP H\n', '    POP D\n', '    POP B\n']
+Expanding macros in line: START:
+Available macros: ['PUSH_ALL', 'POP_ALL']
+Expanding macros in line: LXI SP, 0FFFFh
+Available macros: ['PUSH_ALL', 'POP_ALL']
+Expanding macros in line: CALL INIT
+Available macros: ['PUSH_ALL', 'POP_ALL']
+Expanding macros in line: CALL PROCESS_DATA
+Available macros: ['PUSH_ALL', 'POP_ALL']
+Expanding macros in line: HLT
+Available macros: ['PUSH_ALL', 'POP_ALL']
+Expanding macros in line: INIT:
+Available macros: ['PUSH_ALL', 'POP_ALL']
+Expanding macros in line: MVI A, 0FFh
+Available macros: ['PUSH_ALL', 'POP_ALL']
+Expanding macros in line: OUT 01h
+Available macros: ['PUSH_ALL', 'POP_ALL']
+Expanding macros in line: RET
+Available macros: ['PUSH_ALL', 'POP_ALL']
+Expanding macros in line: PROCESS_DATA:
+Available macros: ['PUSH_ALL', 'POP_ALL']
+Expanding macros in line: PUSH_ALL
+Available macros: ['PUSH_ALL', 'POP_ALL']
+Found macro 'PUSH_ALL' in line: PUSH_ALL
+Expanded macro 'PUSH_ALL' to:         PUSH B
+
+    PUSH D
+
+    PUSH H
+
+    PUSH PSW
+
+
+Expanding macros in line: PUSH B
+
+    PUSH D
+
+    PUSH H
+
+    PUSH PSW
+Available macros: ['PUSH_ALL', 'POP_ALL']
+Expanding macros in line: LXI H, DATA
+Available macros: ['PUSH_ALL', 'POP_ALL']
+Expanding macros in line: LXI D, RESULT
+Available macros: ['PUSH_ALL', 'POP_ALL']
+Expanding macros in line: MVI B, 10
+Available macros: ['PUSH_ALL', 'POP_ALL']
+Expanding macros in line: PROCESS_LOOP:
+Available macros: ['PUSH_ALL', 'POP_ALL']
+Expanding macros in line: MOV A, M
+Available macros: ['PUSH_ALL', 'POP_ALL']
+Expanding macros in line: CALL PROCESS_BYTE
+Available macros: ['PUSH_ALL', 'POP_ALL']
+Expanding macros in line: STAX D
+Available macros: ['PUSH_ALL', 'POP_ALL']
+Expanding macros in line: INX H
+Available macros: ['PUSH_ALL', 'POP_ALL']
+Expanding macros in line: INX D
+Available macros: ['PUSH_ALL', 'POP_ALL']
+Expanding macros in line: DCR B
+Available macros: ['PUSH_ALL', 'POP_ALL']
+Expanding macros in line: JNZ PROCESS_LOOP
+Available macros: ['PUSH_ALL', 'POP_ALL']
+Expanding macros in line: POP_ALL
+Available macros: ['PUSH_ALL', 'POP_ALL']
+Found macro 'POP_ALL' in line: POP_ALL
+Expanded macro 'POP_ALL' to:         POP PSW
+
+    POP H
+
+    POP D
+
+    POP B
+
+
+Expanding macros in line: POP PSW
+
+    POP H
+
+    POP D
+
+    POP B
+Available macros: ['PUSH_ALL', 'POP_ALL']
+Expanding macros in line: RET
+Available macros: ['PUSH_ALL', 'POP_ALL']
+Expanding macros in line: PROCESS_BYTE:
+Available macros: ['PUSH_ALL', 'POP_ALL']
+Expanding macros in line: CPI 'A'
+Available macros: ['PUSH_ALL', 'POP_ALL']
+Expanding macros in line: JC NOT_LETTER
+Available macros: ['PUSH_ALL', 'POP_ALL']
+Expanding macros in line: CPI 'Z'+1
+Available macros: ['PUSH_ALL', 'POP_ALL']
+Expanding macros in line: JNC NOT_UPPER
+Available macros: ['PUSH_ALL', 'POP_ALL']
+Expanding macros in line: ADI 32
+Available macros: ['PUSH_ALL', 'POP_ALL']
+Expanding macros in line: RET
+Available macros: ['PUSH_ALL', 'POP_ALL']
+Expanding macros in line: NOT_UPPER:
+Available macros: ['PUSH_ALL', 'POP_ALL']
+Expanding macros in line: CPI 'a'
+Available macros: ['PUSH_ALL', 'POP_ALL']
+Expanding macros in line: JC NOT_LETTER
+Available macros: ['PUSH_ALL', 'POP_ALL']
+Expanding macros in line: CPI 'z'+1
+Available macros: ['PUSH_ALL', 'POP_ALL']
+Expanding macros in line: JNC NOT_LETTER
+Available macros: ['PUSH_ALL', 'POP_ALL']
+Expanding macros in line: SUI 32
+Available macros: ['PUSH_ALL', 'POP_ALL']
+Expanding macros in line: RET
+Available macros: ['PUSH_ALL', 'POP_ALL']
+Expanding macros in line: NOT_LETTER:
+Available macros: ['PUSH_ALL', 'POP_ALL']
+Expanding macros in line: MVI A, '.'
+Available macros: ['PUSH_ALL', 'POP_ALL']
+Expanding macros in line: RET
+Available macros: ['PUSH_ALL', 'POP_ALL']
+Expanding macros in line: DATA:       .DB "Hello, 8080!", 0
+Available macros: ['PUSH_ALL', 'POP_ALL']
+Expanding macros in line: RESULT:     .DS 20
+Available macros: ['PUSH_ALL', 'POP_ALL']
+DEBUG: get_opcode(mnemonic='LXI', operands=['SP', '0FFFFh'])
+DEBUG: get_opcode(mnemonic='CALL', operands=['INIT'])
+DEBUG: Checking if operand 'INIT' matches type 'a16': True
+DEBUG: Found matching opcode: CALL with operands [('a16', 2)]
+DEBUG: get_opcode(mnemonic='CALL', operands=['PROCESS_DATA'])
+DEBUG: Checking if operand 'PROCESS_DATA' matches type 'a16': True
+DEBUG: Found matching opcode: CALL with operands [('a16', 2)]
+DEBUG: get_opcode(mnemonic='HLT', operands=[])
+DEBUG: get_opcode(mnemonic='MVI', operands=['A', '0FFh'])
+DEBUG: Checking if operand 'A' matches type 'r': True
+DEBUG: Checking if operand '0FFh' matches type 'd8': True
+DEBUG: Found matching opcode: MVI with operands [('r', 1), ('d8', 1)]
+DEBUG: get_opcode(mnemonic='OUT', operands=['01h'])
+DEBUG: All variants for OUT:
+  Variant 0: Opcode(mnemonic='OUT', opcode=211, size=2, cycles=(10, 10), operands=[('d8', 1)], flags='')
+DEBUG: Checking if operand '01h' matches type 'd8': True
+DEBUG: Found matching opcode: OUT with operands [('d8', 1)]
+DEBUG: get_opcode(mnemonic='RET', operands=[])
+DEBUG: get_opcode(mnemonic='PUSH', operands=['B'])
+DEBUG: Checking if operand 'B' matches type 'rp': True
+DEBUG: Found matching opcode: PUSH with operands [('rp', 1)]
+DEBUG: get_opcode(mnemonic='PUSH', operands=['D'])
+DEBUG: Checking if operand 'D' matches type 'rp': True
+DEBUG: Found matching opcode: PUSH with operands [('rp', 1)]
+DEBUG: get_opcode(mnemonic='PUSH', operands=['H'])
+DEBUG: Checking if operand 'H' matches type 'rp': True
+DEBUG: Found matching opcode: PUSH with operands [('rp', 1)]
+DEBUG: get_opcode(mnemonic='PUSH', operands=['PSW'])
+DEBUG: Checking if operand 'PSW' matches type 'rp': True
+DEBUG: Found matching opcode: PUSH with operands [('rp', 1)]
+DEBUG: get_opcode(mnemonic='LXI', operands=['H', 'DATA'])
+DEBUG: get_opcode(mnemonic='LXI', operands=['D', 'RESULT'])
+DEBUG: get_opcode(mnemonic='MVI', operands=['B', '10'])
+DEBUG: Checking if operand 'B' matches type 'r': True
+DEBUG: Checking if operand '10' matches type 'd8': True
+DEBUG: Found matching opcode: MVI with operands [('r', 1), ('d8', 1)]
+DEBUG: get_opcode(mnemonic='MOV', operands=['A', 'M'])
+DEBUG: Checking if operand 'A' matches type 'r': True
+DEBUG: Checking if operand 'M' matches type 'r': True
+DEBUG: Found matching opcode: MOV with operands [('r', 1), ('r', 1)]
+DEBUG: get_opcode(mnemonic='CALL', operands=['PROCESS_BYTE'])
+DEBUG: Checking if operand 'PROCESS_BYTE' matches type 'a16': True
+DEBUG: Found matching opcode: CALL with operands [('a16', 2)]
+DEBUG: get_opcode(mnemonic='STAX', operands=['D'])
+DEBUG: get_opcode(mnemonic='INX', operands=['H'])
+DEBUG: Checking if operand 'H' matches type 'rp': True
+DEBUG: Found matching opcode: INX with operands [('rp', 1)]
+DEBUG: get_opcode(mnemonic='INX', operands=['D'])
+DEBUG: Checking if operand 'D' matches type 'rp': True
+DEBUG: Found matching opcode: INX with operands [('rp', 1)]
+DEBUG: get_opcode(mnemonic='DCR', operands=['B'])
+DEBUG: Checking if operand 'B' matches type 'r': True
+DEBUG: Found matching opcode: DCR with operands [('r', 1)]
+DEBUG: get_opcode(mnemonic='JNZ', operands=['PROCESS_LOOP'])
+DEBUG: Checking if operand 'PROCESS_LOOP' matches type 'a16': True
+DEBUG: Found matching opcode: JNZ with operands [('a16', 2)]
+DEBUG: get_opcode(mnemonic='POP', operands=['PSW'])
+DEBUG: Checking if operand 'PSW' matches type 'rp': True
+DEBUG: Found matching opcode: POP with operands [('rp', 1)]
+DEBUG: get_opcode(mnemonic='POP', operands=['H'])
+DEBUG: Checking if operand 'H' matches type 'rp': True
+DEBUG: Found matching opcode: POP with operands [('rp', 1)]
+DEBUG: get_opcode(mnemonic='POP', operands=['D'])
+DEBUG: Checking if operand 'D' matches type 'rp': True
+DEBUG: Found matching opcode: POP with operands [('rp', 1)]
+DEBUG: get_opcode(mnemonic='POP', operands=['B'])
+DEBUG: Checking if operand 'B' matches type 'rp': True
+DEBUG: Found matching opcode: POP with operands [('rp', 1)]
+DEBUG: get_opcode(mnemonic='RET', operands=[])
+DEBUG: get_opcode(mnemonic='CPI', operands=['"A"'])
+DEBUG: Checking if operand '"A"' matches type 'd8': True
+DEBUG: Found matching opcode: CPI with operands [('d8', 1)]
+DEBUG: get_opcode(mnemonic='JC', operands=['NOT_LETTER'])
+DEBUG: Checking if operand 'NOT_LETTER' matches type 'a16': True
+DEBUG: Found matching opcode: JC with operands [('a16', 2)]
+DEBUG: get_opcode(mnemonic='CPI', operands=['"Z"+1'])
+DEBUG: Checking if operand '"Z"+1' matches type 'd8': True
+DEBUG: Found matching opcode: CPI with operands [('d8', 1)]
+DEBUG: get_opcode(mnemonic='JNC', operands=['NOT_UPPER'])
+DEBUG: Checking if operand 'NOT_UPPER' matches type 'a16': True
+DEBUG: Found matching opcode: JNC with operands [('a16', 2)]
+DEBUG: get_opcode(mnemonic='ADI', operands=['32'])
+DEBUG: Checking if operand '32' matches type 'd8': True
+DEBUG: Found matching opcode: ADI with operands [('d8', 1)]
+DEBUG: get_opcode(mnemonic='RET', operands=[])
+DEBUG: get_opcode(mnemonic='CPI', operands=['"a"'])
+DEBUG: Checking if operand '"a"' matches type 'd8': True
+DEBUG: Found matching opcode: CPI with operands [('d8', 1)]
+DEBUG: get_opcode(mnemonic='JC', operands=['NOT_LETTER'])
+DEBUG: Checking if operand 'NOT_LETTER' matches type 'a16': True
+DEBUG: Found matching opcode: JC with operands [('a16', 2)]
+DEBUG: get_opcode(mnemonic='CPI', operands=['"z"+1'])
+DEBUG: Checking if operand '"z"+1' matches type 'd8': True
+DEBUG: Found matching opcode: CPI with operands [('d8', 1)]
+DEBUG: get_opcode(mnemonic='JNC', operands=['NOT_LETTER'])
+DEBUG: Checking if operand 'NOT_LETTER' matches type 'a16': True
+DEBUG: Found matching opcode: JNC with operands [('a16', 2)]
+DEBUG: get_opcode(mnemonic='SUI', operands=['32'])
+DEBUG: Checking if operand '32' matches type 'd8': True
+DEBUG: Found matching opcode: SUI with operands [('d8', 1)]
+DEBUG: get_opcode(mnemonic='RET', operands=[])
+DEBUG: get_opcode(mnemonic='MVI', operands=['A', '"."'])
+DEBUG: Checking if operand 'A' matches type 'r': True
+DEBUG: Checking if operand '"."' matches type 'd8': True
+DEBUG: Found matching opcode: MVI with operands [('r', 1), ('d8', 1)]
+DEBUG: get_opcode(mnemonic='RET', operands=[])
+Expanding macros in line: .ORG 1000h
+Available macros: ['PUSH_ALL', 'POP_ALL']
+Defined macro 'PUSH_ALL' with 0 parameters
+Macro body: ['    PUSH B\n', '    PUSH D\n', '    PUSH H\n', '    PUSH PSW\n']
+Defined macro 'POP_ALL' with 0 parameters
+Macro body: ['    POP PSW\n', '    POP H\n', '    POP D\n', '    POP B\n']
+Expanding macros in line: START:
+Available macros: ['PUSH_ALL', 'POP_ALL']
+Expanding macros in line: LXI SP, 0FFFFh
+Available macros: ['PUSH_ALL', 'POP_ALL']
+Expanding macros in line: CALL INIT
+Available macros: ['PUSH_ALL', 'POP_ALL']
+Expanding macros in line: CALL PROCESS_DATA
+Available macros: ['PUSH_ALL', 'POP_ALL']
+Expanding macros in line: HLT
+Available macros: ['PUSH_ALL', 'POP_ALL']
+Expanding macros in line: INIT:
+Available macros: ['PUSH_ALL', 'POP_ALL']
+Expanding macros in line: MVI A, 0FFh
+Available macros: ['PUSH_ALL', 'POP_ALL']
+Expanding macros in line: OUT 01h
+Available macros: ['PUSH_ALL', 'POP_ALL']
+Expanding macros in line: RET
+Available macros: ['PUSH_ALL', 'POP_ALL']
+Expanding macros in line: PROCESS_DATA:
+Available macros: ['PUSH_ALL', 'POP_ALL']
+Expanding macros in line: PUSH_ALL
+Available macros: ['PUSH_ALL', 'POP_ALL']
+Found macro 'PUSH_ALL' in line: PUSH_ALL
+Expanded macro 'PUSH_ALL' to:         PUSH B
+
+    PUSH D
+
+    PUSH H
+
+    PUSH PSW
+
+
+Expanding macros in line: PUSH B
+
+    PUSH D
+
+    PUSH H
+
+    PUSH PSW
+Available macros: ['PUSH_ALL', 'POP_ALL']
+Expanding macros in line: LXI H, DATA
+Available macros: ['PUSH_ALL', 'POP_ALL']
+Expanding macros in line: LXI D, RESULT
+Available macros: ['PUSH_ALL', 'POP_ALL']
+Expanding macros in line: MVI B, 10
+Available macros: ['PUSH_ALL', 'POP_ALL']
+Expanding macros in line: PROCESS_LOOP:
+Available macros: ['PUSH_ALL', 'POP_ALL']
+Expanding macros in line: MOV A, M
+Available macros: ['PUSH_ALL', 'POP_ALL']
+Expanding macros in line: CALL PROCESS_BYTE
+Available macros: ['PUSH_ALL', 'POP_ALL']
+Expanding macros in line: STAX D
+Available macros: ['PUSH_ALL', 'POP_ALL']
+Expanding macros in line: INX H
+Available macros: ['PUSH_ALL', 'POP_ALL']
+Expanding macros in line: INX D
+Available macros: ['PUSH_ALL', 'POP_ALL']
+Expanding macros in line: DCR B
+Available macros: ['PUSH_ALL', 'POP_ALL']
+Expanding macros in line: JNZ PROCESS_LOOP
+Available macros: ['PUSH_ALL', 'POP_ALL']
+Expanding macros in line: POP_ALL
+Available macros: ['PUSH_ALL', 'POP_ALL']
+Found macro 'POP_ALL' in line: POP_ALL
+Expanded macro 'POP_ALL' to:         POP PSW
+
+    POP H
+
+    POP D
+
+    POP B
+
+
+Expanding macros in line: POP PSW
+
+    POP H
+
+    POP D
+
+    POP B
+Available macros: ['PUSH_ALL', 'POP_ALL']
+Expanding macros in line: RET
+Available macros: ['PUSH_ALL', 'POP_ALL']
+Expanding macros in line: PROCESS_BYTE:
+Available macros: ['PUSH_ALL', 'POP_ALL']
+Expanding macros in line: CPI 'A'
+Available macros: ['PUSH_ALL', 'POP_ALL']
+Expanding macros in line: JC NOT_LETTER
+Available macros: ['PUSH_ALL', 'POP_ALL']
+Expanding macros in line: CPI 'Z'+1
+Available macros: ['PUSH_ALL', 'POP_ALL']
+Expanding macros in line: JNC NOT_UPPER
+Available macros: ['PUSH_ALL', 'POP_ALL']
+Expanding macros in line: ADI 32
+Available macros: ['PUSH_ALL', 'POP_ALL']
+Expanding macros in line: RET
+Available macros: ['PUSH_ALL', 'POP_ALL']
+Expanding macros in line: NOT_UPPER:
+Available macros: ['PUSH_ALL', 'POP_ALL']
+Expanding macros in line: CPI 'a'
+Available macros: ['PUSH_ALL', 'POP_ALL']
+Expanding macros in line: JC NOT_LETTER
+Available macros: ['PUSH_ALL', 'POP_ALL']
+Expanding macros in line: CPI 'z'+1
+Available macros: ['PUSH_ALL', 'POP_ALL']
+Expanding macros in line: JNC NOT_LETTER
+Available macros: ['PUSH_ALL', 'POP_ALL']
+Expanding macros in line: SUI 32
+Available macros: ['PUSH_ALL', 'POP_ALL']
+Expanding macros in line: RET
+Available macros: ['PUSH_ALL', 'POP_ALL']
+Expanding macros in line: NOT_LETTER:
+Available macros: ['PUSH_ALL', 'POP_ALL']
+Expanding macros in line: MVI A, '.'
+Available macros: ['PUSH_ALL', 'POP_ALL']
+Expanding macros in line: RET
+Available macros: ['PUSH_ALL', 'POP_ALL']
+Expanding macros in line: DATA:       .DB "Hello, 8080!", 0
+Available macros: ['PUSH_ALL', 'POP_ALL']
+Expanding macros in line: RESULT:     .DS 20
+Available macros: ['PUSH_ALL', 'POP_ALL']
+DEBUG: get_opcode(mnemonic='LXI', operands=['SP', '0FFFFh'])
+DEBUG: Generating machine code for LXI with operands ['SP', '0FFFFh']
+DEBUG: Opcode: Opcode(mnemonic='LXI', opcode=49, size=3, cycles=(10, 10), operands=[('rp', 1), ('d16', 2)], flags='')

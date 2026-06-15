@@ -1,0 +1,7 @@
+README.md
+setup.py
+i8080_assembler.egg-info/PKG-INFO
+i8080_assembler.egg-info/SOURCES.txt
+i8080_assembler.egg-info/dependency_links.txt
+i8080_assembler.egg-info/entry_points.txt
+i8080_assembler.egg-info/top_level.txt
